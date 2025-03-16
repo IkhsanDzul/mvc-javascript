@@ -61,18 +61,22 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     fetch(`http://localhost:3000/produk/${id}`, {
-                        method: "DELETE"
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            Swal.fire("Terhapus!", "Produk berhasil dihapus.", "success")
-                            .then(() => location.reload());
-                        } else {
-                            Swal.fire("Error!", data.message, "error");
+                        method: "DELETE",
+                        headers: {
+                            "Content-Type": "application/json"
                         }
                     })
-                    .catch(error => Swal.fire("Error!", "Terjadi kesalahan.", "error"));
+                    .then(response => response.text()) // Ubah response ke teks (karena redirect)
+                    .then(data => {
+                        console.log("Response dari server:", data); // Debugging
+
+                        Swal.fire("Terhapus!", "Produk berhasil dihapus.", "success")
+                        .then(() => location.reload()); // Reload halaman setelah sukses
+                    })
+                    .catch(error => {
+                        console.error("Kesalahan fetch:", error);
+                        Swal.fire("Error!", "Terjadi kesalahan saat menghapus produk.", "error");
+                    });
                 }
             });
         }

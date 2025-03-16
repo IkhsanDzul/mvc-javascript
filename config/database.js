@@ -1,10 +1,10 @@
-const { Sequelize } = require("sequelize")
-require("dotenv").config();
+const mysql = require("mysql2/promise");
 
-const sequelize = new Sequelize(process.env.DBNAME, process.env.USER, process.env.PASS, {
-    host: process.env.HOST,
-    dialect: "mysql",
-    logging: false,
+const db = mysql.createPool({
+    host: "localhost",
+    user: "root",
+    password: "",
+    database: "kasirdb"
 });
 
-module.exports = sequelize;
+module.exports = db;

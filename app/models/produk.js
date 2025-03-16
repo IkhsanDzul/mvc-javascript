@@ -1,14 +1,20 @@
-const { DataTypes } = require("sequelize")
-const sequelize = require("../../config/database"); 
+const db = require("../../config/database");
 
-const Produk = sequelize.define("Produk", {
-    produkID : {type : DataTypes.INTEGER, primaryKey : true, autoincrement : true},
-    namaProduk : {type : DataTypes.STRING, allowNull : false},
-    harga : {type : DataTypes.FLOAT, allowNull : false},
-    stok : {type : DataTypes.INTEGER, allowNull : false}
-}, {
-    tableName :"produk",
-    timestamps : false
-});
+class Produk {
+    static async getAll() {
+        const [rows] = await db.query("SELECT * FROM produk");
+        return rows;
+    }
+
+    static async create(produkID, namaProduk, harga, stok) {
+        const [result] = await db.query("INSERT INTO produk (produkID, namaProduk, harga, stok) VALUES (?, ?, ?, ?)", [produkID, namaProduk, harga, stok]);
+        return result.insertId;
+    }
+
+    static async delete(id) {
+        const [result] = await db.query("DELETE FROM produk WHERE produkID = ?", [id]);
+        return result.affectedRows;
+    }
+}
 
 module.exports = Produk;
