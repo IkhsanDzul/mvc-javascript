@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Produk</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+<body>
+    <div class="container mt-5">
+        <a href="/produk/tambah" class="btn btn-success mb-3"><i class="bi bi-bag-plus"></i> Tambah Produk</a>
+          
+
+        <h1 class="text-center mb-4">Daftar Produk</h1>
+
+        <table class="table table-bordered table-striped shadow">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Produk</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (produk.length > 0) { %>
+                    <% produk.forEach((p) => { %>
+                        <tr>
+                            <td><%= p.produkid %></td>
+                            <td><%= p.NamaProduk %></td>
+                            <td>Rp. <%= p.Harga.toLocaleString() %></td>
+                            <td><%= p.Stok %></td>
+                            <td class="text-center">
+                                <a href="/produk/edit/<%= p.produkid %>" class="btn btn-warning btn-sm"><i class="bi bi-pencil-square fs-5"></i></a>
+                                <a href="/produk/delete/<%= p.produkid %>" class="btn btn-danger btn-sm" onclick="return confirm('Hapus data ini?')"><i class="bi bi-trash3 fs-5"></i></a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="5" class="text-center">Tidak ada produk tersedia</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+        <a href="/" class="btn btn-outline-secondary mt-3 m-3 "><i class="bi bi-arrow-left-square"></i> Kembali</a>
+    </div>
+    
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,41 +1,35 @@
-const express = require("express");
-const bodyParser = require("body-parser");
-const cors = require("cors");
-const path = require("path");
-const produkRoutes = require("./routes/produkRoutes");
-const db = require("./config/database");
+const express = require('express');
+const path = require('path');
+const bodyParser = require('body-parser');
+const cors = require('cors');
+require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8000;
 
 // Middleware
-app.use(bodyParser.urlencoded({ extended: false }));
-app.use(express.static(path.join(__dirname, "public")));
 app.use(cors());
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
 
-// Mengatur EJS sebagai View engine
-app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "app", "views"));
+// View Engine
+app.set('views', path.join(__dirname, 'views'));
+app.set('view engine', 'ejs');
 
 // Routes
-app.use("/", produkRoutes);
+const produkRoutes = require('./routes/produkRoutes');
+const indexRoutes = require('./public/index');
+const pelangganRoutes = require('./routes/pelangganRoutes');
+const penjualanRoutes = require('./routes/penjualanRoutes');
 
-// Cek koneksi database sebelum menjalankan server
-(async () => {
-    try {
-        const connection = await db.getConnection();
-        console.log("Database sudah terhubung");
-        connection.release(); // Jangan lupa release connection
+app.use(express.json());
+app.use('/', indexRoutes); 
+app.use('/produk', produkRoutes);
+app.use('/pelanggan', pelangganRoutes);
+app.use('/penjualan', penjualanRoutes);
+app.use("/uploads", express.static("public/uploads"));
 
-        app.listen(PORT, () => {
-            console.log(`Server berjalan pada port ${PORT}`);
-        });
-    } catch (err) {
-        console.error("Koneksi ke database gagal: " + err.message);
-    }
-})();
 
-// Route utama
-app.get("/", (req, res) => {
-    res.render("produk");
-});
+app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Pelanggan</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Data Pelanggan</h2>
+        <a href="/pelanggan/tambah" class="btn btn-primary mb-3"><i class="bi bi-plus-circle"></i> Tambah Pelanggan</a>
+    
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID Pelanggan</th>
+                    <th>Nama</th>
+                    <th>No HP</th>
+                    <th>Foto</th>
+                    <th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (pelanggan.length > 0) { %>
+                <% pelanggan.forEach(p => { %>
+                    <tr>
+                        <td><%= p.pelangganid %></td>
+                        <td><%= p.NamaPelanggan %></td>
+                        <td><%= p.NomorTelepon %></td>
+                        <td class="text-center"><img src="/uploads/<%= p.Foto %>" alt="Foto Pelanggan" style="width: 100px; height: auto;"></td>
+                        <td class="text-center">
+                            <a href="/pelanggan/detail/<%= p.pelangganid %>" class="btn btn-primary"><i class="bi bi-eye fs-5"></i></a>
+                            <a href="/pelanggan/edit/<%= p.pelangganid %>" class="btn btn-warning btn-sm"><i class="bi bi-pencil-square fs-5"></i></a>
+                            <a href="/pelanggan/delete/<%= p.pelangganid %>" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda yakin ingin menghapus pelanggan ini?')"><i class="bi bi-trash3 fs-5"></i></a>
+                        </td>
+                    </tr>
+                <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="5" class="text-center">Tidak ada data pelanggan</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+        
+        <a href="/" class="btn btn-outline-secondary mt-3 m-3 "><i class="bi bi-arrow-left-square"></i> Kembali</a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

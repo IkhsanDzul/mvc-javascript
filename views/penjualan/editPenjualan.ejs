@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Penjualan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="container mt-4 w-50 mx-auto shadow p-3 mb-5 rounded">
+        <h2 class="mb-4">Edit Penjualan</h2>
+        
+        <form action="/penjualan/update/<%= penjualan.penjualanid %>" method="POST">
+            <div class="mb-3">
+                <label for="id" class="form-label">ID Penjualan</label>
+                <input type="text" class="form-control" id="id" name="penjualanid" value="<%= penjualan.penjualanid %>" required readonly>
+            </div>
+            <div class="mb-3">
+                <label for="tanggalpenjualan" class="form-label">Tanggal Penjualan</label>
+                <input type="date" name="tanggalpenjualan" class="form-control" required>
+            </div>
+            <div class="dropdown mb-3">
+                <label for="produk" class="form-label">Produk</label>
+                <select name="produk" id="produk" class="w-100 form-select">
+                    <option value="" disabled selected>Pilih Produk</option>
+                    <% produk.forEach(prod => { %>
+                        <option value="<%= prod.produkid %>"><%= prod.produkid %> - <%= prod.NamaProduk %></option>
+                    <% }); %>
+                </select>
+            </div>
+            <div class="dropdown mb-3">
+                <label for="pelanggan" class="form-label">Pelanggan</label>
+                <select name="pelanggan" id="pelanggan" class="w-100 form-select">
+                    <option value="" disabled selected>Pilih Pelanggan</option>
+                    <% pelanggan.forEach(pel => { %>
+                        <option value="<%= pel.pelangganid %>"><%= pel.NamaPelanggan %></option>
+                    <% }); %>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="jumlahproduk" class="form-label">Jumlah Produk</label>
+                <input type="number" name="jumlahproduk" class="form-control" value="<%= penjualan.JumlahProduk %>" required>
+            </div>
+            <div class="mb-3">
+                <label for="totalharga" class="form-label">Total Harga</label>
+                <input type="text" class="form-control" id="totalharga" name="totalharga" value="Rp <%= penjualan.totalharga %>" required readonly>
+            </div>
+
+            <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Simpan Perubahan</button>
+            <a href="/penjualan" class="btn btn-secondary">Batal</a>
+        </form>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

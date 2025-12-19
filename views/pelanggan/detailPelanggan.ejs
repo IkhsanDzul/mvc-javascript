@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pelanggan</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Detail Pelanggan</h2>
+        <% if (pelanggan) { %>
+        <table class="table table-bordered">
+            <tr>
+                <th>ID Pelanggan</th>
+                <td><%= pelanggan.pelangganid %></td>
+            </tr>
+            <tr>
+                <th>Nama</th>
+                <td><%= pelanggan.NamaPelanggan %></td>
+            </tr>
+            <tr>
+                <th>Alamat</th>
+                <td><%= pelanggan.Alamat %></td>
+            </tr>
+            <tr>
+                <th>Nomor Telepon</th>
+                <td><%= pelanggan.NomorTelepon %></td>
+            </tr>
+            <tr>
+                <th>Foto</th>
+                <td class="text-center"><img src="/uploads/<%= pelanggan.Foto %>" alt="Foto Pelanggan" style="width: 300px; height: auto;"></td>
+            </tr>
+        </table>        
+        <% } else { %>
+            <p>Pelanggan tidak ditemukan.</p>
+        <% } %>
+        <a href="/pelanggan" class="btn btn-outline-secondary mt-3 m-3 "><i class="bi bi-arrow-left-square"></i> Kembali</a>
+    </div>
+</body>
+</html>

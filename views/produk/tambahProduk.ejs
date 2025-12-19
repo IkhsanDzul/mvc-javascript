@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Produk</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="container mt-4 w-50 mx-auto shadow p-3 rounded">
+        <h2 class="mb-4">Tambah Produk</h2>
+
+        <form action="/produk/tambahproduk" method="POST">
+            <div class="mb-3">
+                <label for="produkid" class="form-label">ID Produk</label>
+                <input type="text" class="form-control" id="produkid" name="produkid" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="NamaProduk" class="form-label">Nama Produk</label>
+                <input type="text" class="form-control" id="NamaProduk" name="NamaProduk" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="Harga" class="form-label">Harga</label>
+                <input type="number" class="form-control" id="Harga" name="Harga" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="Stok" class="form-label">Stok</label>
+                <input type="number" class="form-control" id="Stok" name="Stok" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Simpan</button>
+            <a href="/produk" class="btn btn-secondary">Batal</a>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
